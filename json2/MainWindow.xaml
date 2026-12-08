@@ -1,0 +1,44 @@
+﻿<Window x:Class="json2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:json2"
+        mc:Ignorable="d"
+        Title="Könyvek" Height="600" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0">
+            <Button Click="feldolgozas" Content="JSON file feldolgozása" Margin="10"/>
+
+            <Label Content="Cím: "/>
+            <TextBox x:Name="cim" Margin="5"/>
+
+            <Label Content="Szerzők: "/>
+            <TextBox x:Name="szerzok" Margin="5"/>
+
+            <Label Content="Kiadó: "/>
+            <TextBox x:Name="kiado" Margin="5"/>
+
+            <Label Content="Kiadó neve: "/>
+            <TextBox x:Name="kiadonev" Margin="5"/>
+
+            <Label Content="Kiadás éve: "/>
+            <TextBox x:Name="kiadasve" Margin="5"/>
+
+            <Label Content="Ország "/>
+            <TextBox x:Name="orszag" Margin="5"/>
+
+            <Button Click="hozzaadas" Content="Hozzáadás" Margin="5"/>
+            <Button Click="torles" Content="Törlés" Margin="5"/>
+            <Button Click="modositas" Content="Módosítás" Margin="5"/>
+
+        </StackPanel>
+        <DataGrid SelectionChanged="betoltes" x:Name="dataGrid" Grid.Column="1">
+
+        </DataGrid>
+    </Grid>
+</Window>
