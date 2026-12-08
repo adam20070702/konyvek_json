@@ -135,12 +135,46 @@ namespace json2
 
         private void modositas(object sender, RoutedEventArgs e)
         {
+            if (dataGrid.SelectedIndex >= 0)
+            {
+                try
+                {
+                    Konyv k = konyvek[dataGrid.SelectedIndex];
+                    k.cim = cim.Text;
+                    k.szerzok = szerzok.Text.Split(',').Select(x => x.Trim()).ToList();
+                    k.kiado.nev = kiadonev.Text;
+                    k.kiado.kiadas_ev = int.Parse(kiadasve.Text);
+                    k.kiado.orszag = orszag.Text;
+                    k.oldalszam = int.Parse(oldalszam.Text);
+                    k.kategoriak = kategoriak.Text.Split(',').Select(x => x.Trim()).ToList();
+                    k.ar = int.Parse(ar.Text);
+                    k.elkeszult = elkeszult.IsChecked == true;
 
+                    frissites();
+                    jsonkiiras();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
 
         private void betoltes(object sender, SelectionChangedEventArgs e)
         {
-
+            if (dataGrid.SelectedIndex >= 0)
+            {
+                Konyv k = konyvek[dataGrid.SelectedIndex];
+                cim.Text = k.cim;
+                szerzok.Text = string.Join(", ", k.szerzok);
+                kiadonev.Text = k.kiado.nev;
+                kiadasve.Text = k.kiado.kiadas_ev.ToString();
+                orszag.Text = k.kiado.orszag;
+                oldalszam.Text = k.oldalszam.ToString();
+                kategoriak.Text = string.Join(", ", k.kategoriak);
+                ar.Text = k.ar.ToString();
+                elkeszult.IsChecked = k.elkeszult;
+            }
         }
     }
 }
