@@ -125,7 +125,12 @@ namespace json2
 
         private void torles(object sender, RoutedEventArgs e)
         {
-
+            if (dataGrid.SelectedIndex >= 0)
+            {
+                konyvek.RemoveAt(dataGrid.SelectedIndex);
+                frissites();
+                jsonkiiras();
+            }
         }
 
         private void modositas(object sender, RoutedEventArgs e)
