@@ -11,6 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.IO;
+using System.Text.Encodings.Web;
 
 namespace json2
 {
@@ -69,11 +70,27 @@ namespace json2
         }
         List<Konyv> konyvek = new List<Konyv>();
 
+        private void frissites()
+        {
+            dataGrid.ItemsSource = konyvek.Select(k => new
+            {
+                k.cim,
+                szerzok = string.Join(", ", k.szerzok),
+                kiado = k.kiado.nev,
+                kiadas_ev = k.kiado.kiadas_ev,
+                orszag = k.kiado.orszag,
+                k.oldalszam,
+                kategoriak = string.Join(", ", k.kategoriak),
+                k.ar,
+                k.elkeszult
+            }).ToList();
+        }
+
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
             string jsonfile = File.ReadAllText("C:\\Users\\bartaadi\\Desktop\\json2\\json2\\konyvek.json");
             konyvek = JsonSerializer.Deserialize<Konyvtar>(jsonfile).konyvtar;
-            dataGrid.ItemsSource = konyvek;
+            frissites();
         }
         private void hozzaadas(object sender, RoutedEventArgs e)
         {
