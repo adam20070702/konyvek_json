@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:json2"
         mc:Ignorable="d"
-        Title="Könyvek" Height="600" Width="800">
+        Title="Könyvek" Height="800" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"/>
@@ -17,11 +17,8 @@
             <Label Content="Cím: "/>
             <TextBox x:Name="cim" Margin="5"/>
 
-            <Label Content="Szerzők: "/>
+            <Label Content="Szerzők (vesszővel): "/>
             <TextBox x:Name="szerzok" Margin="5"/>
-
-            <Label Content="Kiadó: "/>
-            <TextBox x:Name="kiado" Margin="5"/>
 
             <Label Content="Kiadó neve: "/>
             <TextBox x:Name="kiadonev" Margin="5"/>
@@ -31,6 +28,17 @@
 
             <Label Content="Ország: "/>
             <TextBox x:Name="orszag" Margin="5"/>
+
+            <Label Content="Oldalszám: "/>
+            <TextBox x:Name="oldalszam" Margin="5"/>
+
+            <Label Content="Kategóriák (vesszővel): "/>
+            <TextBox x:Name="kategoriak" Margin="5"/>
+
+            <Label Content="Ár: "/>
+            <TextBox x:Name="ar" Margin="5"/>
+
+            <CheckBox x:Name="elkeszult" Content="Elkészült" Margin="5"/>
 
             <Button Click="hozzaadas" Content="Hozzáadás" Margin="5"/>
             <Button Click="torles" Content="Törlés" Margin="5"/>

@@ -92,9 +92,35 @@ namespace json2
             konyvek = JsonSerializer.Deserialize<Konyvtar>(jsonfile).konyvtar;
             frissites();
         }
+        private void jsonkiiras()
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            Konyvtar k = new Konyvtar();
+            k.konyvtar = konyvek;
+            string fajlba = JsonSerializer.Serialize<Konyvtar>(k, options);
+            File.WriteAllText("konyvek.json", fajlba);
+        }
+
         private void hozzaadas(object sender, RoutedEventArgs e)
         {
-            
+            try
+            {
+                Kiado kiado = new Kiado(kiadonev.Text, int.Parse(kiadasve.Text), orszag.Text);
+                List<string> szerzoLista = szerzok.Text.Split(',').Select(x => x.Trim()).ToList();
+                List<string> kategoriaLista = kategoriak.Text.Split(',').Select(x => x.Trim()).ToList();
+                Konyv ujkonyv = new Konyv(cim.Text, szerzoLista, kiado, int.Parse(oldalszam.Text), kategoriaLista, int.Parse(ar.Text), elkeszult.IsChecked == true);
+                konyvek.Add(ujkonyv);
+                frissites();
+                jsonkiiras();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void torles(object sender, RoutedEventArgs e)
