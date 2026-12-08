@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.IO.Packaging;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -15,7 +16,10 @@ namespace json2
     /// Interaction logic for MainWindow.xaml
     /// </summary>
     public class Konyv { 
-    
+    public string cim { get; set; }
+        public string szerzok { get; set; }
+        public Kiado kiado { get; set; }
+
     }
     public class Kiado { 
     public string nev { get; set; }
