@@ -40,5 +40,6 @@
         <DataGrid SelectionChanged="betoltes" x:Name="dataGrid" Grid.Column="1">
 
         </DataGrid>
+        <!--commit miatti komment-->
     </Grid>
 </Window>
