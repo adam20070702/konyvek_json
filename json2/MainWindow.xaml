@@ -29,7 +29,7 @@
             <Label Content="Kiadás éve: "/>
             <TextBox x:Name="kiadasve" Margin="5"/>
 
-            <Label Content="Ország "/>
+            <Label Content="Ország: "/>
             <TextBox x:Name="orszag" Margin="5"/>
 
             <Button Click="hozzaadas" Content="Hozzáadás" Margin="5"/>
