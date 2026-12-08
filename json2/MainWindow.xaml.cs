@@ -14,6 +14,19 @@ namespace json2
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
+    public class Konyv { 
+    
+    }
+    public class Kiado { 
+    public string nev { get; set; }
+        public string kiadas_ev { get; set; }
+        public string orszag { get; set; }
+
+        public override string ToString()
+        {
+            return nev + " " + kiadas_ev + " " + orszag;
+        }
+    }
     public partial class MainWindow : Window
     {
         public MainWindow()
